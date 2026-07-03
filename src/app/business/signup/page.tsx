@@ -64,6 +64,24 @@ export default function BusinessSignup() {
             cursor: "pointer",
           }}>
             &#128172; Invite past customers to vouch for you
+            <a href="/pricing" style={{
+  display: "block",
+  width: "100%",
+  padding: "11px 0",
+  background: "#E8B84B",
+  color: "#1B1A3A",
+  borderRadius: 10,
+  border: "none",
+  fontSize: 13,
+  fontWeight: 700,
+  cursor: "pointer",
+  textAlign: "center" as const,
+  textDecoration: "none",
+  marginTop: 10,
+  boxSizing: "border-box" as const,
+}}>
+  &#11088; Upgrade to Featured — get found first
+</a>
           </button>
         </div>
         <a href="/" style={{

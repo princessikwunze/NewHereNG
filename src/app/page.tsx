@@ -8,66 +8,73 @@ export default function Home() {
       margin: "0",
     }}>
 
-      {/* Header */}
-      <div style={{
-        background: "#1B1A3A",
-        padding: "16px 20px",
-      }}>
+     {/* Header */}
+<div style={{ background: "#1B1A3A", padding: "16px 20px" }}>
+  <div style={{
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    width: "100%",
+  }}>
+    {/* Logo — hard left */}
+    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+      <svg width="36" height="36" viewBox="0 0 84 84" fill="none">
+        <path
+          d="M 18 62 Q 40 62, 42 42 Q 44 22, 66 22"
+          stroke="#D4661E"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeDasharray="1 10"
+        />
+        <circle cx="18" cy="62" r="9" fill="#F5EFE3" />
+        <circle cx="66" cy="22" r="13" fill="#E8B84B" />
+      </svg>
+      <div>
         <div style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          width: "100%",
+          fontSize: 18,
+          fontWeight: 700,
+          color: "#F5EFE3",
+          letterSpacing: 0.5,
+          lineHeight: 1.1,
         }}>
-          {/* Logo — hard left */}
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <svg width="36" height="36" viewBox="0 0 84 84" fill="none">
-              <path
-                d="M 18 62 Q 40 62, 42 42 Q 44 22, 66 22"
-                stroke="#D4661E"
-                strokeWidth="5"
-                strokeLinecap="round"
-                strokeDasharray="1 10"
-              />
-              <circle cx="18" cy="62" r="9" fill="#F5EFE3" />
-              <circle cx="66" cy="22" r="13" fill="#E8B84B" />
-            </svg>
-            <div>
-              <div style={{
-                fontSize: 18,
-                fontWeight: 700,
-                color: "#F5EFE3",
-                letterSpacing: 0.5,
-                lineHeight: 1.1,
-              }}>
-                NewHere<span style={{ color: "#D4661E", fontSize: 12, fontFamily: "monospace" }}>NG</span>
-              </div>
-              <div style={{
-                fontSize: 11,
-                color: "rgba(245,239,227,0.5)",
-                fontStyle: "italic",
-                marginTop: 2,
-              }}>
-                Ask someone who&apos;s been there.
-              </div>
-            </div>
-          </div>
-
-          {/* List your business — hard right */}
-          <a href="/business/signup" style={{
-            fontSize: 12,
-            fontWeight: 600,
-            color: "#1B1A3A",
-            background: "#E8B84B",
-            padding: "8px 16px",
-            borderRadius: 999,
-            textDecoration: "none",
-            flexShrink: 0,
-          }}>
-            List your business
-          </a>
+          NewHere<span style={{ color: "#D4661E", fontSize: 12, fontFamily: "monospace" }}>NG</span>
+        </div>
+        <div style={{
+          fontSize: 11,
+          color: "rgba(245,239,227,0.5)",
+          fontStyle: "italic",
+          marginTop: 2,
+        }}>
+          Ask someone who&apos;s been there.
         </div>
       </div>
+    </div>
+
+    {/* Right side links */}
+    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+      <a href="/pricing" style={{
+        fontSize: 12,
+        fontWeight: 600,
+        color: "rgba(245,239,227,0.7)",
+        textDecoration: "none",
+      }}>
+        Pricing
+      </a>
+      <a href="/business/signup" style={{
+        fontSize: 12,
+        fontWeight: 600,
+        color: "#1B1A3A",
+        background: "#E8B84B",
+        padding: "8px 16px",
+        borderRadius: 999,
+        textDecoration: "none",
+        flexShrink: 0,
+      }}>
+        List your business
+      </a>
+    </div>
+  </div>
+</div>
 
       {/* Hero */}
       <div style={{
