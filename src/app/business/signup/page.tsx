@@ -11,54 +11,57 @@ const STATES = [
 
 const CATEGORIES = [
   "Tailor", "Mechanic", "Photographer", "Hair & Makeup",
-  "Food & Pastries", "Electrician", "Plumber", "Carpenter", "Laundry", "Others",
+  "Food & Pastries", "Electrician", "Plumber", "Carpenter",
+  "Laundry", "Others",
+];
+
+const HOURS = [
+  { day: "Monday – Friday" },
+  { day: "Saturday" },
+  { day: "Sunday" },
 ];
 
 export default function BusinessSignup() {
   const [selectedCategory, setSelectedCategory] = useState("");
   const [otherCategory, setOtherCategory] = useState("");
-  const [selectedState, setSelectedState] = useState("Nasarawa");
+  const [selectedState, setSelectedState] = useState("");
   const [showStatePicker, setShowStatePicker] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [photos, setPhotos] = useState<string[]>([]);
+  const [photos, setPhotos] = useState<File[]>([]);
+  const [hours, setHours] = useState<{ [key: string]: string }>({
+    "Monday – Friday": "",
+    "Saturday": "",
+    "Sunday": "",
+  });
+  const [alwaysOpen, setAlwaysOpen] = useState(false);
 
-  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files) return;
-    const newPhotos: string[] = [];
-    Array.from(files).forEach((file) => {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        if (ev.target?.result) {
-          newPhotos.push(ev.target.result as string);
-          if (newPhotos.length === files.length) {
-            setPhotos((prev) => [...prev, ...newPhotos]);
-          }
-        }
-      };
-      reader.readAsDataURL(file);
-    });
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      setPhotos(Array.from(e.target.files));
+    }
   };
 
   if (submitted) {
     return (
       <main style={{
-        minHeight: "100vh", background: "#F5EFE3",
-        fontFamily: "Inter, sans-serif", display: "flex",
-        flexDirection: "column", alignItems: "center",
+        minHeight: "100vh", background: "#F5EFE3", fontFamily: "Inter, sans-serif",
+        display: "flex", flexDirection: "column", alignItems: "center",
         justifyContent: "center", padding: "40px 20px", textAlign: "center",
       }}>
         <div style={{
           width: 72, height: 72, borderRadius: "50%", background: "#1F4D3A",
           display: "flex", alignItems: "center", justifyContent: "center",
           fontSize: 32, marginBottom: 20, color: "#fff",
-        }}>✓</div>
+        }}>
+          ✓
+        </div>
         <h2 style={{ fontSize: 24, fontWeight: 700, color: "#15151F", margin: "0 0 8px" }}>
           You&apos;re listed!
         </h2>
         <p style={{ fontSize: 14, color: "rgba(21,21,31,0.6)", margin: "0 0 8px", lineHeight: 1.6 }}>
-          Your business is now live on NewHereNG. Clients in {selectedState} can find you.
+          Your business is now live on NewHereNG. Clients across Nigeria can find you.
         </p>
+
         <div style={{
           background: "#fff", borderRadius: 16, padding: 20, margin: "20px 0",
           border: "2px solid rgba(212,102,30,0.2)", maxWidth: 400, width: "100%",
@@ -71,18 +74,16 @@ export default function BusinessSignup() {
             Invite your first past customers to opt in.
           </p>
           <button style={{
-            width: "100%", padding: "11px 0", background: "#1F4D3A",
-            color: "#fff", borderRadius: 10, border: "none",
-            fontSize: 13, fontWeight: 600, cursor: "pointer",
+            width: "100%", padding: "11px 0", background: "#1F4D3A", color: "#fff",
+            borderRadius: 10, border: "none", fontSize: 13, fontWeight: 600, cursor: "pointer",
           }}>
             💬 Invite past customers to vouch for you
           </button>
           <a href="/pricing" style={{
-            display: "block", width: "100%", padding: "11px 0",
-            background: "#E8B84B", color: "#1B1A3A", borderRadius: 10,
-            border: "none", fontSize: 13, fontWeight: 700, cursor: "pointer",
-            textAlign: "center" as const, textDecoration: "none",
-            marginTop: 10, boxSizing: "border-box" as const,
+            display: "block", width: "100%", padding: "11px 0", background: "#E8B84B",
+            color: "#1B1A3A", borderRadius: 10, border: "none", fontSize: 13,
+            fontWeight: 700, cursor: "pointer", textAlign: "center" as const,
+            textDecoration: "none", marginTop: 10, boxSizing: "border-box" as const,
           }}>
             ⭐ Upgrade to Featured — get found first
           </a>
@@ -99,8 +100,8 @@ export default function BusinessSignup() {
 
       {/* Header */}
       <div style={{ background: "#1B1A3A", padding: "16px 20px" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, maxWidth: 600, margin: "0 auto" }}>
-          <a href="/" style={{ fontSize: 20, color: "#F5EFE3", textDecoration: "none" }}>←</a>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, maxWidth: 600, margin: "0 auto" }}>
+          <a href="/" style={{ fontSize: 20, color: "#F5EFE3", textDecoration: "none", lineHeight: 1 }}>←</a>
           <div>
             <div style={{ fontSize: 16, fontWeight: 700, color: "#F5EFE3" }}>
               NewHere<span style={{ color: "#D4661E", fontSize: 11, fontFamily: "monospace" }}>NG</span>
@@ -137,7 +138,7 @@ export default function BusinessSignup() {
           </div>
 
           <div style={{ marginBottom: 14 }}>
-            <label style={{ fontSize: 12, fontWeight: 600, color: "rgba(21,21,31,0.6)", display: "block", marginBottom: 6 }}>Owner / contact name *</label>
+            <label style={{ fontSize: 12, fontWeight: 600, color: "rgba(21,21,31,0.6)", display: "block", marginBottom: 6 }}>Your name (owner / contact person) *</label>
             <input placeholder="e.g. Amina Bello" style={{ width: "100%", padding: "11px 14px", borderRadius: 10, border: "1px solid rgba(21,21,31,0.15)", fontSize: 14, outline: "none", background: "#F5EFE3", color: "#15151F", boxSizing: "border-box" as const }} />
           </div>
 
@@ -158,24 +159,31 @@ export default function BusinessSignup() {
               ))}
             </div>
             {selectedCategory === "Others" && (
-              <div style={{ marginTop: 10 }}>
-                <input
-                  value={otherCategory}
-                  onChange={(e) => setOtherCategory(e.target.value)}
-                  placeholder="Describe your service e.g. 'Wedding decorator', 'Shoe cobbler'..."
-                  style={{
-                    width: "100%", padding: "11px 14px", borderRadius: 10,
-                    border: "2px solid #D4661E", fontSize: 14, outline: "none",
-                    background: "#F5EFE3", color: "#15151F", boxSizing: "border-box" as const,
-                  }}
-                />
-              </div>
+              <input
+                value={otherCategory}
+                onChange={(e) => setOtherCategory(e.target.value)}
+                placeholder="Please describe your service..."
+                style={{
+                  width: "100%", padding: "11px 14px", borderRadius: 10, marginTop: 10,
+                  border: "1px solid #D4661E", fontSize: 14, outline: "none",
+                  background: "#F5EFE3", color: "#15151F", boxSizing: "border-box" as const,
+                }}
+              />
             )}
           </div>
 
           <div>
             <label style={{ fontSize: 12, fontWeight: 600, color: "rgba(21,21,31,0.6)", display: "block", marginBottom: 6 }}>Short description</label>
-            <textarea placeholder="Tell clients what makes your business special..." rows={3} style={{ width: "100%", padding: "11px 14px", borderRadius: 10, border: "1px solid rgba(21,21,31,0.15)", fontSize: 14, outline: "none", background: "#F5EFE3", color: "#15151F", boxSizing: "border-box" as const, resize: "none" as const, fontFamily: "Inter, sans-serif" }} />
+            <textarea
+              placeholder="Tell clients what makes your business special..."
+              rows={3}
+              style={{
+                width: "100%", padding: "11px 14px", borderRadius: 10,
+                border: "1px solid rgba(21,21,31,0.15)", fontSize: 14, outline: "none",
+                background: "#F5EFE3", color: "#15151F", boxSizing: "border-box" as const,
+                resize: "none" as const, fontFamily: "Inter, sans-serif",
+              }}
+            />
           </div>
         </div>
 
@@ -185,27 +193,25 @@ export default function BusinessSignup() {
             Location
           </p>
 
-          {/* State selector */}
+          {/* State picker */}
           <div style={{ marginBottom: 14 }}>
             <label style={{ fontSize: 12, fontWeight: 600, color: "rgba(21,21,31,0.6)", display: "block", marginBottom: 6 }}>State *</label>
             <button
               onClick={() => setShowStatePicker(true)}
               style={{
-                width: "100%", padding: "11px 14px", borderRadius: 10,
-                border: "1px solid rgba(21,21,31,0.15)", fontSize: 14,
-                background: "#F5EFE3", color: "#15151F", textAlign: "left" as const,
-                cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center",
-                boxSizing: "border-box" as const,
+                width: "100%", padding: "11px 14px", borderRadius: 10, textAlign: "left" as const,
+                border: "1px solid rgba(21,21,31,0.15)", fontSize: 14, background: "#F5EFE3",
+                color: selectedState ? "#15151F" : "rgba(21,21,31,0.4)", cursor: "pointer",
+                display: "flex", justifyContent: "space-between", alignItems: "center",
               }}
             >
-              <span>📍 {selectedState}</span>
-              <span style={{ color: "rgba(21,21,31,0.4)" }}>▼</span>
+              {selectedState || "Select your state"} <span>▼</span>
             </button>
           </div>
 
           <div style={{ marginBottom: 14 }}>
             <label style={{ fontSize: 12, fontWeight: 600, color: "rgba(21,21,31,0.6)", display: "block", marginBottom: 6 }}>Area / street address *</label>
-            <input placeholder="e.g. Opposite Total Filling Station, Sabon Tasha" style={{ width: "100%", padding: "11px 14px", borderRadius: 10, border: "1px solid rgba(21,21,31,0.15)", fontSize: 14, outline: "none", background: "#F5EFE3", color: "#15151F", boxSizing: "border-box" as const }} />
+<input id="address-input" placeholder="e.g. Opposite Total Filling Station, Sabon Tasha" style={{ width: "100%", padding: "11px 14px", borderRadius: 10, border: "1px solid rgba(21,21,31,0.15)", fontSize: 14, outline: "none", background: "#F5EFE3", color: "#15151F", boxSizing: "border-box" as const }} />
           </div>
 
           <div style={{ marginBottom: 14 }}>
@@ -213,10 +219,37 @@ export default function BusinessSignup() {
             <input placeholder="e.g. Behind Central Mosque, next to GTBank" style={{ width: "100%", padding: "11px 14px", borderRadius: 10, border: "1px solid rgba(21,21,31,0.15)", fontSize: 14, outline: "none", background: "#F5EFE3", color: "#15151F", boxSizing: "border-box" as const }} />
           </div>
 
-          <button style={{ width: "100%", padding: "11px 0", background: "#1F4D3A", color: "#fff", borderRadius: 10, border: "none", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
+<button
+            onClick={() => {
+              if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                  (position) => {
+                    const { latitude, longitude } = position.coords;
+                    fetch(`https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`)
+                      .then((res) => res.json())
+                      .then((data) => {
+                        const state = data.address.state || data.address.county || "";
+                        const city = data.address.city || data.address.town || data.address.village || "";
+                        if (state) setSelectedState(state.replace(" State", ""));
+                        const addressInput = document.getElementById("address-input") as HTMLInputElement;
+                        if (addressInput && city) addressInput.value = city;
+                      })
+                      .catch(() => alert("Could not detect your area. Please fill in manually."));
+                  },
+                  () => alert("Location access denied. Please select your state manually.")
+                );
+              } else {
+                alert("Location not supported on this device.");
+              }
+            }}
+            style={{
+              width: "100%", padding: "11px 0", background: "#1F4D3A", color: "#fff",
+              borderRadius: 10, border: "none", fontSize: 13, fontWeight: 600, cursor: "pointer",
+            }}
+          >
             📍 Use my current location
-          </button>
-        </div>
+          </button>      
+  </div>
 
         {/* State picker modal */}
         {showStatePicker && (
@@ -248,16 +281,18 @@ export default function BusinessSignup() {
           <p style={{ fontSize: 13, fontWeight: 700, color: "#D4661E", textTransform: "uppercase" as const, letterSpacing: 0.5, margin: "0 0 16px", fontFamily: "monospace" }}>
             Contact Details
           </p>
-          {[
-            { label: "Phone number *", placeholder: "e.g. 08012345678" },
-            { label: "WhatsApp number (if different)", placeholder: "e.g. 08012345678" },
-            { label: "Email address (optional)", placeholder: "e.g. amina@gmail.com" },
-          ].map((field) => (
-            <div key={field.label} style={{ marginBottom: 14 }}>
-              <label style={{ fontSize: 12, fontWeight: 600, color: "rgba(21,21,31,0.6)", display: "block", marginBottom: 6 }}>{field.label}</label>
-              <input placeholder={field.placeholder} style={{ width: "100%", padding: "11px 14px", borderRadius: 10, border: "1px solid rgba(21,21,31,0.15)", fontSize: 14, outline: "none", background: "#F5EFE3", color: "#15151F", boxSizing: "border-box" as const }} />
-            </div>
-          ))}
+          <div style={{ marginBottom: 14 }}>
+            <label style={{ fontSize: 12, fontWeight: 600, color: "rgba(21,21,31,0.6)", display: "block", marginBottom: 6 }}>Phone number *</label>
+            <input placeholder="e.g. 08012345678" style={{ width: "100%", padding: "11px 14px", borderRadius: 10, border: "1px solid rgba(21,21,31,0.15)", fontSize: 14, outline: "none", background: "#F5EFE3", color: "#15151F", boxSizing: "border-box" as const }} />
+          </div>
+          <div style={{ marginBottom: 14 }}>
+            <label style={{ fontSize: 12, fontWeight: 600, color: "rgba(21,21,31,0.6)", display: "block", marginBottom: 6 }}>WhatsApp number (if different)</label>
+            <input placeholder="e.g. 08012345678" style={{ width: "100%", padding: "11px 14px", borderRadius: 10, border: "1px solid rgba(21,21,31,0.15)", fontSize: 14, outline: "none", background: "#F5EFE3", color: "#15151F", boxSizing: "border-box" as const }} />
+          </div>
+          <div>
+            <label style={{ fontSize: 12, fontWeight: 600, color: "rgba(21,21,31,0.6)", display: "block", marginBottom: 6 }}>Email address (optional)</label>
+            <input placeholder="e.g. amina@gmail.com" style={{ width: "100%", padding: "11px 14px", borderRadius: 10, border: "1px solid rgba(21,21,31,0.15)", fontSize: 14, outline: "none", background: "#F5EFE3", color: "#15151F", boxSizing: "border-box" as const }} />
+          </div>
         </div>
 
         {/* Opening Hours */}
@@ -265,16 +300,58 @@ export default function BusinessSignup() {
           <p style={{ fontSize: 13, fontWeight: 700, color: "#D4661E", textTransform: "uppercase" as const, letterSpacing: 0.5, margin: "0 0 16px", fontFamily: "monospace" }}>
             Opening Hours
           </p>
-          {[
-            { day: "Monday – Friday", placeholder: "e.g. 8am – 6pm" },
-            { day: "Saturday", placeholder: "e.g. 9am – 4pm" },
-            { day: "Sunday", placeholder: "e.g. Closed" },
-          ].map((row) => (
+
+          {/* Always open toggle */}
+          <button
+            onClick={() => setAlwaysOpen(!alwaysOpen)}
+            style={{
+              width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between",
+              padding: "12px 14px", borderRadius: 10, marginBottom: 14, cursor: "pointer",
+              background: alwaysOpen ? "#1F4D3A" : "#F5EFE3",
+              border: alwaysOpen ? "none" : "1px solid rgba(21,21,31,0.15)",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <span style={{ fontSize: 16 }}>🕐</span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: alwaysOpen ? "#fff" : "#15151F" }}>
+                Always open (24/7)
+              </span>
+            </div>
+            <div style={{
+              width: 40, height: 22, borderRadius: 999,
+              background: alwaysOpen ? "#E8B84B" : "rgba(21,21,31,0.2)",
+              position: "relative",
+            }}>
+              <div style={{
+                position: "absolute", width: 18, height: 18, borderRadius: "50%",
+                background: "#fff", top: 2,
+                left: alwaysOpen ? 20 : 2,
+                transition: "left 0.2s",
+              }} />
+            </div>
+          </button>
+
+          {!alwaysOpen && HOURS.map((row) => (
             <div key={row.day} style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 10 }}>
               <span style={{ fontSize: 13, color: "#15151F", fontWeight: 500, minWidth: 120 }}>{row.day}</span>
-              <input placeholder={row.placeholder} style={{ flex: 1, padding: "9px 12px", borderRadius: 10, border: "1px solid rgba(21,21,31,0.15)", fontSize: 13, outline: "none", background: "#F5EFE3", color: "#15151F" }} />
+              <input
+                value={hours[row.day]}
+                onChange={(e) => setHours({ ...hours, [row.day]: e.target.value })}
+                placeholder="e.g. 8am – 6pm or Closed"
+                style={{
+                  flex: 1, padding: "9px 12px", borderRadius: 10,
+                  border: "1px solid rgba(21,21,31,0.15)", fontSize: 13,
+                  outline: "none", background: "#F5EFE3", color: "#15151F",
+                }}
+              />
             </div>
           ))}
+
+          {alwaysOpen && (
+            <div style={{ padding: "10px 14px", background: "rgba(31,77,58,0.08)", borderRadius: 10, fontSize: 13, color: "#1F4D3A", fontWeight: 500 }}>
+              ✓ Your business will show as open 24 hours, 7 days a week
+            </div>
+          )}
         </div>
 
         {/* Photos */}
@@ -285,7 +362,6 @@ export default function BusinessSignup() {
           <p style={{ fontSize: 12, color: "rgba(21,21,31,0.5)", margin: "0 0 16px" }}>
             Add at least 3 photos. Businesses with photos get 4x more clicks.
           </p>
-
           <label style={{
             display: "flex", flexDirection: "column" as const, alignItems: "center",
             justifyContent: "center", gap: 8, padding: "28px 20px", borderRadius: 12,
@@ -294,26 +370,27 @@ export default function BusinessSignup() {
             <span style={{ fontSize: 32 }}>📷</span>
             <span style={{ fontSize: 14, fontWeight: 600, color: "#15151F" }}>Tap to upload photos</span>
             <span style={{ fontSize: 12, color: "rgba(21,21,31,0.5)" }}>JPG, PNG up to 5MB each</span>
-            <input type="file" accept="image/*" multiple onChange={handlePhotoUpload} style={{ display: "none" }} />
+            <input type="file" accept="image/*" multiple onChange={handlePhotoChange} style={{ display: "none" }} />
           </label>
 
           {/* Photo previews */}
           {photos.length > 0 && (
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 12 }}>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" as const }}>
               {photos.map((photo, i) => (
-                <div key={i} style={{ position: "relative" as const }}>
-                  <img src={photo} alt={`upload ${i + 1}`} style={{ width: "100%", height: 80, objectFit: "cover" as const, borderRadius: 8 }} />
-                  <button
-                    onClick={() => setPhotos(photos.filter((_, idx) => idx !== i))}
-                    style={{
-                      position: "absolute" as const, top: 4, right: 4, width: 20, height: 20,
-                      borderRadius: "50%", background: "rgba(0,0,0,0.6)", color: "#fff",
-                      border: "none", fontSize: 12, cursor: "pointer", display: "flex",
-                      alignItems: "center", justifyContent: "center",
-                    }}
-                  >✕</button>
+                <div key={i} style={{
+                  width: 80, height: 80, borderRadius: 10, overflow: "hidden",
+                  border: "1px solid rgba(21,21,31,0.1)", position: "relative",
+                }}>
+                  <img
+                    src={URL.createObjectURL(photo)}
+                    alt={`photo ${i + 1}`}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" as const }}
+                  />
                 </div>
               ))}
+              <p style={{ fontSize: 12, color: "#1F4D3A", fontWeight: 600, width: "100%", margin: "4px 0 0" }}>
+                ✓ {photos.length} photo{photos.length > 1 ? "s" : ""} selected
+              </p>
             </div>
           )}
 
@@ -348,9 +425,8 @@ export default function BusinessSignup() {
         <button
           onClick={() => setSubmitted(true)}
           style={{
-            width: "100%", padding: "15px 0", borderRadius: 12,
-            background: "#1B1A3A", color: "#F5EFE3", fontSize: 15,
-            fontWeight: 700, border: "none", cursor: "pointer", marginBottom: 10,
+            width: "100%", padding: "15px 0", borderRadius: 12, background: "#1B1A3A",
+            color: "#F5EFE3", fontSize: 15, fontWeight: 700, border: "none", cursor: "pointer", marginBottom: 10,
           }}
         >
           List my business — it&apos;s free
