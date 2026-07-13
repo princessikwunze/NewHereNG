@@ -182,7 +182,15 @@ export default function BusinessForm({ business, onClose, onSaved }: Props) {
   );
 }
 
-function Input({ label, value, onChange, required = false, placeholder = "" }: any) {
+type InputProps = {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  required?: boolean;
+  placeholder?: string;
+};
+
+function Input({ label, value, onChange, required = false, placeholder = "" }: InputProps) {
   return (
     <div>
       <label className="text-sm font-medium block mb-1">{label}</label>
@@ -198,7 +206,13 @@ function Input({ label, value, onChange, required = false, placeholder = "" }: a
   );
 }
 
-function Textarea({ label, value, onChange }: any) {
+type TextareaProps = {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+};
+
+function Textarea({ label, value, onChange }: TextareaProps) {
   return (
     <div>
       <label className="text-sm font-medium block mb-1">{label}</label>
