@@ -41,7 +41,7 @@ export default function BusinessSignup() {
   const [facebook, setFacebook] = useState("");
   const [tiktok, setTiktok] = useState("");
 
-  const handlePhotoChange = (e) => {
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       setPhotos(Array.from(e.target.files));
     }
