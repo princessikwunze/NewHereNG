@@ -75,7 +75,7 @@ export default function BusinessSignup() {
         tiktok: tiktok,
         plan: "free",
         is_verified: false,
-        is_active: true,
+        is_active: false,
       };
 
       const result = await supabase.from("businesses").insert(insertData).select().single();
