@@ -6,6 +6,12 @@ import BusinessForm from "./BusinessForm";
 
 // TEMPORARY password lock — replace with real auth later
 const ADMIN_PASSWORD = "Princess@1105"; 
+const ADMIN_PROFILE = {
+  name: "Ikwunze Princess",
+  email: "princessikwunze@gmail.com",
+  phone: "09026194703",
+  photoUrl: "", // add a hosted image URL here later if you want a real photo
+};
 
 type Business = {
   id: string;
@@ -150,6 +156,48 @@ export default function AdminPage() {
   return (
     <div className="min-h-screen bg-gray-50 p-6">
       <div className="max-w-6xl mx-auto">
+        <div
+  style={{
+    display: "flex",
+    alignItems: "center",
+    gap: 16,
+    background: "white",
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 24,
+    boxShadow: "0 1px 3px rgba(0,0,0,0.1)",
+  }}
+>
+  {ADMIN_PROFILE.photoUrl ? (
+    <img
+      src={ADMIN_PROFILE.photoUrl}
+      alt={ADMIN_PROFILE.name}
+      style={{ width: 56, height: 56, borderRadius: "50%", objectFit: "cover" }}
+    />
+  ) : (
+    <div
+      style={{
+        width: 56,
+        height: 56,
+        borderRadius: "50%",
+        background: "#1B1A3A",
+        color: "#F5EFE3",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontWeight: 700,
+        fontSize: 18,
+      }}
+    >
+      IP
+    </div>
+  )}
+  <div>
+    <p style={{ fontWeight: 700, fontSize: 16, margin: 0 }}>{ADMIN_PROFILE.name}</p>
+    <p style={{ fontSize: 13, color: "#666", margin: 0 }}>{ADMIN_PROFILE.email}</p>
+    <p style={{ fontSize: 13, color: "#666", margin: 0 }}>{ADMIN_PROFILE.phone}</p>
+  </div>
+</div>
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-2xl font-bold">NewHereNG Admin</h1>
           <button
