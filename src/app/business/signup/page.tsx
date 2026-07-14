@@ -23,7 +23,7 @@ export default function BusinessSignup() {
   const [showStatePicker, setShowStatePicker] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [photos, setPhotos] = useState([]);
+  const [photos, setPhotos] = useState<File[]>([]);
   const [alwaysOpen, setAlwaysOpen] = useState(false);
   const [error, setError] = useState("");
   const [businessName, setBusinessName] = useState("");
@@ -41,7 +41,7 @@ export default function BusinessSignup() {
   const [facebook, setFacebook] = useState("");
   const [tiktok, setTiktok] = useState("");
 
-  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => { 
     if (e.target.files) {
       setPhotos(Array.from(e.target.files));
     }
@@ -139,7 +139,7 @@ export default function BusinessSignup() {
     );
   }
 
-  const inputStyle = { width: "100%", padding: "11px 14px", borderRadius: 10, border: "1px solid rgba(21,21,31,0.15)", fontSize: 14, outline: "none", background: "#F5EFE3", color: "#15151F", boxSizing: "border-box" };
+  const inputStyle: React.CSSProperties = { width: "100%", padding: "11px 14px", borderRadius: 10, border: "1px solid rgba(21,21,31,0.15)", fontSize: 14, outline: "none", background: "#F5EFE3", color: "#15151F", boxSizing: "border-box" };
   const labelStyle = { fontSize: 12, fontWeight: 600, color: "rgba(21,21,31,0.6)", display: "block", marginBottom: 6 };
   const sectionStyle = { background: "#fff", borderRadius: 16, padding: 20, marginBottom: 16, border: "1px solid rgba(21,21,31,0.06)" };
   const sectionTitle = { fontSize: 13, fontWeight: 700, color: "#D4661E", textTransform: "uppercase", letterSpacing: 0.5, margin: "0 0 16px", fontFamily: "monospace" };
