@@ -199,17 +199,22 @@ export default function AdminPage() {
   </div>
 </div>
         <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold">NewHereNG Admin</h1>
-          <button
-            onClick={() => {
-              setEditingBusiness(null);
-              setShowForm(true);
-            }}
-            className="bg-black text-white px-4 py-2 rounded font-medium"
-          >
-            + Add Business
-          </button>
-        </div>
+  <div className="flex items-center gap-4">
+    <h1 className="text-2xl font-bold">NewHereNG Admin</h1>
+    <a href="/" className="text-sm text-blue-600 underline">
+      ← Back to Home
+    </a>
+  </div>
+  <button
+    onClick={() => {
+      setEditingBusiness(null);
+      setShowForm(true);
+    }}
+    className="bg-black text-white px-4 py-2 rounded font-medium"
+  >
+    + Add Business
+  </button>
+</div>
 
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">

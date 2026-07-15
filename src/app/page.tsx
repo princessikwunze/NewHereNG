@@ -754,17 +754,7 @@ export default function Home() {
         <p style={{ fontSize: 12, color: "rgba(245,239,227,0.4)", margin: 0 }}>
           Ask someone who has been there.
         </p>
-       <a href="/admin"
-  style={{
-    display: "inline-block",
-    marginTop: 8,
-    color: "rgba(245,239,227,0.15)",
-    textDecoration: "none",
-    fontSize: 10,
-  }}
->
-  ·
-</a>
+      
       </div>
     </main>
   );
