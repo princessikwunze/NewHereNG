@@ -695,7 +695,15 @@ export default function Home() {
                     </a>
                     {b.whatsapp && (
                       <a
-                        href={"https://wa.me/" + b.whatsapp.replace(/\D/g, "")}
+                       href={
+  "https://wa.me/" +
+  (() => {
+    const digits = b.whatsapp.replace(/\D/g, "");
+    if (digits.startsWith("0")) return "234" + digits.slice(1);
+    if (digits.startsWith("234")) return digits;
+    return "234" + digits;
+  })()
+}
                         target="_blank"
                         rel="noreferrer"
                         style={{
