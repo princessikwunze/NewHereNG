@@ -11,7 +11,7 @@ const STATES = [
 ];
 
 const CATEGORY_ICONS: Record<string, string> = {
-  Fashion Designer: "🧵",
+  "Fashion Designer": "🧵",
   Mechanics: "🔧",
   Photographers: "📸",
   "Hair & Makeup": "💇",
