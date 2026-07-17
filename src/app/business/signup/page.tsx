@@ -63,10 +63,11 @@ export default function BusinessSignup() {
         )
           .then((res) => res.json())
           .then((data) => {
-            const state = data.address.state || "";
-            if (state) setSelectedState(state.replace(" State", ""));
+  const addr = data.address || {};
+  const state = addr.state || "";
+  if (state) setSelectedState(state.replace(" State", ""));
 
-            const streetParts = [
+  const streetParts = [
     addr.road,
     addr.suburb || addr.neighbourhood,
     addr.city_district || addr.city,
@@ -75,9 +76,10 @@ export default function BusinessSignup() {
   if (streetParts.length > 0) {
     setAddress(streetParts.join(", "));
   }
-  
-            setLocating(false);
-          })
+
+  setLocating(false);
+})
+
           .catch(() => setLocating(false));
       },
       () => {
