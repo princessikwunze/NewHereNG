@@ -65,39 +65,17 @@ export default function BusinessSignup() {
           .then((data) => {
             const state = data.address.state || "";
             if (state) setSelectedState(state.replace(" State", ""));
-            setLocating(false);
-          })
-          .catch(() => setLocating(false));
-      },
-      () => {
-        setLocating(false);
-        alert("Location access denied. Please select your state manually.");
-      }
-    );
-  } else {
-    setLocating(false);
-  }
-};
-  const [locating, setLocating] = useState(false);
 
-const handleUseLocation = () => {
-  setLocating(true);
-  if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const lat = position.coords.latitude;
-        const lon = position.coords.longitude;
-        fetch(
-          "https://nominatim.openstreetmap.org/reverse?lat=" +
-            lat +
-            "&lon=" +
-            lon +
-            "&format=json"
-        )
-          .then((res) => res.json())
-          .then((data) => {
-            const state = data.address.state || "";
-            if (state) setSelectedState(state.replace(" State", ""));
+            const streetParts = [
+    addr.road,
+    addr.suburb || addr.neighbourhood,
+    addr.city_district || addr.city,
+  ].filter(Boolean);
+
+  if (streetParts.length > 0) {
+    setAddress(streetParts.join(", "));
+  }
+  
             setLocating(false);
           })
           .catch(() => setLocating(false));
@@ -111,6 +89,7 @@ const handleUseLocation = () => {
     setLocating(false);
   }
 };
+  
 
   const handleSubmit = async () => {
     setError("");
