@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
 
@@ -36,6 +37,7 @@ export default function Home() {
   const [businesses, setBusinesses] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const router = useRouter();
 
   const fetchBusinesses = async () => {
     setLoading(true);
@@ -506,18 +508,20 @@ export default function Home() {
               {businesses.length > 1 ? "es" : ""} found in {selectedState}
             </p>
             {businesses.map((b) => (
-              <div
-                key={b.id}
-                style={{
-                  background: "#fff",
-                  borderRadius: 16,
-                  overflow: "hidden",
-                  border: "1px solid rgba(21,21,31,0.06)",
-                  boxShadow:
-                    b.plan === "featured"
-                      ? "0 4px 16px rgba(232,184,75,0.2)"
-                      : "0 2px 8px rgba(21,21,31,0.06)",
-                }}
+             <div
+  key={b.id}
+  onClick={() => router.push(`/business/${b.id}`)}
+  style={{
+    background: "#fff",
+    borderRadius: 16,
+    overflow: "hidden",
+    border: "1px solid rgba(21,21,31,0.06)",
+    cursor: "pointer",
+    boxShadow:
+      b.plan === "featured"
+        ? "0 4px 16px rgba(232,184,75,0.2)"
+        : "0 2px 8px rgba(21,21,31,0.06)",
+  }}
               >
                 <div
                   style={{
@@ -680,6 +684,7 @@ export default function Home() {
                   >
                     <a
                       href={"tel:" + b.phone}
+                      onClick={(e) => e.stopPropagation()}
                       style={{
                         fontSize: 12,
                         fontWeight: 600,
@@ -696,6 +701,9 @@ export default function Home() {
                     {b.whatsapp && (
                       <a
                        href={
+                        onClick={(e) => e.stopPropagation()}
+  target="_blank"
+  rel="noreferrer"
   "https://wa.me/" +
   (() => {
     const digits = b.whatsapp.replace(/\D/g, "");
