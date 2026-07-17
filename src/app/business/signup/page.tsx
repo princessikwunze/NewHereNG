@@ -11,13 +11,14 @@ const STATES = [
 ];
 
 const CATEGORIES = [
-  "Fashion Designer", "Mechanic", "Photographer", "Hair & Makeup",
-  "Food & Pastries", "Electrician", "Plumber", "Carpenter",
-  "Laundry", "Others",
+  "Fashion Designer 🧵", "Mechanic 🔧", "Photographer 📸", "Hair & Makeup 💇",
+  "Food & Pastries 🍰", "Electrician 💡", "Plumber 🚰", "Carpenter 🪚",
+  "Laundry 🧺", "Others 🗂️",
 ];
 
 export default function BusinessSignup() {
   const [selectedCategory, setSelectedCategory] = useState("");
+  const [locating, setLocating] = useState(false);
   const [otherCategory, setOtherCategory] = useState("");
   const [selectedState, setSelectedState] = useState("");
   const [showStatePicker, setShowStatePicker] = useState(false);
@@ -46,6 +47,70 @@ export default function BusinessSignup() {
       setPhotos(Array.from(e.target.files));
     }
   };
+  const handleUseLocation = () => {
+  setLocating(true);
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        fetch(
+          "https://nominatim.openstreetmap.org/reverse?lat=" +
+            lat +
+            "&lon=" +
+            lon +
+            "&format=json"
+        )
+          .then((res) => res.json())
+          .then((data) => {
+            const state = data.address.state || "";
+            if (state) setSelectedState(state.replace(" State", ""));
+            setLocating(false);
+          })
+          .catch(() => setLocating(false));
+      },
+      () => {
+        setLocating(false);
+        alert("Location access denied. Please select your state manually.");
+      }
+    );
+  } else {
+    setLocating(false);
+  }
+};
+  const [locating, setLocating] = useState(false);
+
+const handleUseLocation = () => {
+  setLocating(true);
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        fetch(
+          "https://nominatim.openstreetmap.org/reverse?lat=" +
+            lat +
+            "&lon=" +
+            lon +
+            "&format=json"
+        )
+          .then((res) => res.json())
+          .then((data) => {
+            const state = data.address.state || "";
+            if (state) setSelectedState(state.replace(" State", ""));
+            setLocating(false);
+          })
+          .catch(() => setLocating(false));
+      },
+      () => {
+        setLocating(false);
+        alert("Location access denied. Please select your state manually.");
+      }
+    );
+  } else {
+    setLocating(false);
+  }
+};
 
   const handleSubmit = async () => {
     setError("");
@@ -201,6 +266,23 @@ export default function BusinessSignup() {
 
         <div style={sectionStyle}>
           <p style={sectionTitle}>Location</p>
+          <button
+  type="button"
+  onClick={handleUseLocation}
+  style={{
+    background: "#1F4D3A",
+    border: "none",
+    borderRadius: 8,
+    padding: "8px 14px",
+    cursor: "pointer",
+    color: "#fff",
+    fontSize: 13,
+    fontWeight: 600,
+    marginBottom: 10,
+  }}
+>
+  {locating ? "Finding..." : "📍 Use my current location"}
+</button>
           <div style={{ marginBottom: 14 }}>
             <label style={labelStyle}>State *</label>
             <button onClick={() => setShowStatePicker(true)} style={{ ...inputStyle, textAlign: "left", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", color: selectedState ? "#15151F" : "rgba(21,21,31,0.4)" }}>
