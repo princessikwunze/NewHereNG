@@ -11,7 +11,7 @@ const STATES = [
 ];
 
 const CATEGORIES = [
-  "Tailor", "Mechanic", "Photographer", "Hair & Makeup",
+  "Fashion Designer", "Mechanic", "Photographer", "Hair & Makeup",
   "Food & Pastries", "Electrician", "Plumber", "Carpenter",
   "Laundry", "Others",
 ];

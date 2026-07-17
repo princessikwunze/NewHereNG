@@ -10,11 +10,18 @@ const STATES = [
   "Plateau", "Rivers", "Sokoto", "Taraba", "Yobe", "Zamfara",
 ];
 
-const CATEGORIES = [
-  "Tailors", "Mechanics", "Photographers", "Hair & Makeup",
-  "Food & Pastries", "Electricians", "Plumbers", "Carpenters",
-  "Laundry", "Others",
-];
+const CATEGORY_ICONS: Record<string, string> = {
+  Fashion Designer: "🧵",
+  Mechanics: "🔧",
+  Photographers: "📸",
+  "Hair & Makeup": "💇",
+  "Food & Pastries": "🍰",
+  Electricians: "💡",
+  Plumbers: "🚰",
+  Carpenters: "🪚",
+  Laundry: "🧺",
+  Others: "🗂️",
+};
 
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState("");
@@ -226,6 +233,7 @@ export default function Home() {
               marginBottom: 12,
             }}
           >
+            <span style={{ fontSize: 16 }}>🔍</span>
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -284,7 +292,7 @@ export default function Home() {
                 fontWeight: 600,
               }}
             >
-              {locating ? "Finding..." : "Use my location"}
+              {locating ? "Finding..." : "📍 Use my location"}
             </button>
           </div>
         </div>
