@@ -9,6 +9,11 @@ const STATES = [
   "Kwara", "Lagos", "Nasarawa", "Niger", "Ogun", "Ondo", "Osun", "Oyo",
   "Plateau", "Rivers", "Sokoto", "Taraba", "Yobe", "Zamfara",
 ];
+const CATEGORIES = [
+  "Fashion Designer", "Mechanics", "Photographers", "Hair & Makeup",
+  "Food & Pastries", "Electricians", "Plumbers", "Carpenters",
+  "Laundry", "Others",
+];
 
 const CATEGORY_ICONS: Record<string, string> = {
   "Fashion Designer": "🧵",
