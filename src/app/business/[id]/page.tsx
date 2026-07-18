@@ -55,7 +55,7 @@ export default function BusinessDetail() {
   return (
     <div style={{ maxWidth: 700, margin: "0 auto", padding: "20px 16px 60px" }}>
       
-        href="/"
+       <a href="/"
         style={{
           display: "inline-block",
           marginBottom: 16,

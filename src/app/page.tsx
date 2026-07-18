@@ -700,33 +700,32 @@ export default function Home() {
                     </a>
                     {b.whatsapp && (
                       <a
-                       href={
-                        onClick={(e) => e.stopPropagation()}
-  target="_blank"
-  rel="noreferrer"
-  "https://wa.me/" +
-  (() => {
-    const digits = b.whatsapp.replace(/\D/g, "");
-    if (digits.startsWith("0")) return "234" + digits.slice(1);
-    if (digits.startsWith("234")) return digits;
-    return "234" + digits;
-  })()
-}
-                        target="_blank"
-                        rel="noreferrer"
-                        style={{
-                          fontSize: 12,
-                          fontWeight: 600,
-                          color: "#fff",
-                          background: "#25D366",
-                          padding: "6px 12px",
-                          borderRadius: 8,
-                          textDecoration: "none",
-                        }}
-                      >
-                        WhatsApp
-                      </a>
-                    )}
+  
+    href={
+      "https://wa.me/" +
+      (() => {
+        const digits = b.whatsapp.replace(/\D/g, "");
+        if (digits.startsWith("0")) return "234" + digits.slice(1);
+        if (digits.startsWith("234")) return digits;
+        return "234" + digits;
+      })()
+    }
+    onClick={(e) => e.stopPropagation()}
+    target="_blank"
+    rel="noreferrer"
+    style={{
+      fontSize: 12,
+      fontWeight: 600,
+      color: "#fff",
+      background: "#25D366",
+      padding: "6px 12px",
+      borderRadius: 8,
+      textDecoration: "none",
+    }}
+  >
+    WhatsApp
+  </a>
+)}
                   </div>
 
                   <div
